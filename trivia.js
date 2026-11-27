@@ -4,8 +4,62 @@ function getElement(selector) {
     return document.querySelector(selector);
 }
 
+const populateQuestion = (currentQuestion, questionNumber, progressLable) => {
+    const answers = getElement("#answers").children
+    const questionText = getElement("#question-text")
+    questionText.textContent = currentQuestion.question
+    for (let j = 0; j < currentQuestion.answers.length; j++){
+        answers[j].textContent = currentQuestion.answers[j]
+    }
+    progressLable.textContent = `${parseInt(questionNumber) + 1} / 10`
+}
+
+const beginTrivia = (startBtn, questionNumber, progressLable) => {
+    populateQuestion(questions[questionNumber], questionNumber, progressLable)
+    startBtn.disabled = true
+    startBtn.classList.remove('hover:bg-[#ffd35e]')
+    startBtn.classList.remove('hover:-translate-y-0.5')
+}
+
+
 document.addEventListener("DOMContentLoaded", () => {
-    console.log("Welcome to Trivia!");
-    console.log(libLoadStatus());
-    
+    // console.log(libLoadStatus());
+    const startBtn = getElement("#start-btn")
+    const nextBtn = getElement("#next-btn")
+    const progressLable = getElement("#progress-label")
+    const answers = getElement("#answers")
+
+    startBtn.addEventListener("click", () => {
+        const questionNumber = getElement("#progress-label").textContent[0]
+        beginTrivia(startBtn, questionNumber, progressLable)
+    })
+
+    nextBtn.addEventListener("click", () => {
+        const questionNumber = getElement("#progress-label").textContent[0]
+        populateQuestion(questions[questionNumber], questionNumber, progressLable)
+    })
 });
+
+
+const questions = [
+  {
+    "question":"Sample Question?",
+    "answers": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "correct": 2
+  },
+  {
+    "question":"Sample Question?",
+    "answers": [
+      "E", 
+      "F", 
+      "G", 
+      "H"
+    ],
+    "correct": 0
+  }
+]
