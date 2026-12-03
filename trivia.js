@@ -28,10 +28,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextBtn = getElement("#next-btn")
     const progressLable = getElement("#progress-label")
     const answers = getElement("#answers")
+    nextBtn.disabled = true;
 
     startBtn.addEventListener("click", () => {
         const questionNumber = getElement("#progress-label").textContent[0]
         beginTrivia(startBtn, questionNumber, progressLable)
+        nextBtn.disabled = false;
     })
 
     nextBtn.addEventListener("click", () => {
