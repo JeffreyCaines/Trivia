@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextBtn = getElement("#next-btn")
     const progressLable = getElement("#progress-label")
     const answers = getElement("#answers")
+    const playAgain = getElement("#play-again-btn");
     nextBtn.disabled = true;
 
     startBtn.addEventListener("click", () => {
@@ -39,6 +40,10 @@ document.addEventListener("DOMContentLoaded", () => {
     nextBtn.addEventListener("click", () => {
         const questionNumber = getElement("#progress-label").textContent[0]
         populateQuestion(questions[questionNumber], questionNumber, progressLable)
+    })
+
+    playAgain.addEventListener("click", () =>{
+      progressLable.textContent = `0 / ${questions.length}`
     })
 });
 
