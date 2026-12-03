@@ -11,7 +11,7 @@ const populateQuestion = (currentQuestion, questionNumber, progressLable) => {
     for (let j = 0; j < currentQuestion.answers.length; j++){
         answers[j].textContent = currentQuestion.answers[j]
     }
-    progressLable.textContent = `${parseInt(questionNumber) + 1} / 10`
+    progressLable.textContent = `${parseInt(questionNumber) + 1} / ${questions.length}`
 }
 
 const beginTrivia = (startBtn, questionNumber, progressLable) => {
