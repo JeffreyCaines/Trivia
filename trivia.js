@@ -40,7 +40,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const progressLable = getElement("#progress-label")
     const answers = getElement("#answers")
     const playAgain = getElement("#play-again-btn");
-    nextBtn.disabled = true;
+    const saveQuestion = getElement('button[type="submit"]');
+    const form = getElement("#add-question-form")
+    form.preventDefault = true;
 
     startBtn.addEventListener("click", () => {
         const questionNumber = getElement("#progress-label").textContent[0]
@@ -54,7 +56,21 @@ document.addEventListener("DOMContentLoaded", () => {
     })
 
     playAgain.addEventListener("click", () =>{
-      progressLable.textContent = `0 / ${questions.length}`
+        progressLable.textContent = `0 / ${questions.length}`
+    })
+
+    saveQuestion.addEventListener("click", () => {
+        const userSubmittedQuestion =   {
+            "question": getElement("#q-text").value,
+            "answers": [
+                getElement("#q-a").value,
+                getElement("#q-b").value,
+                getElement("#q-c").value,
+                getElement("#q-d").value  
+            ],
+            "correct": getElement('input[type="radio"]:checked').value
+        }
+        console.log(JSON.stringify(userSubmittedQuestion));
     })
 });
 
