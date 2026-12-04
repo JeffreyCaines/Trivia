@@ -4,6 +4,10 @@ function getElement(selector) {
     return document.querySelector(selector);
 }
 
+function getElements(selector) {
+    return document.querySelectorAll(selector);
+}
+
 const populateQuestion = (currentQuestion, questionNumber, progressLable) => {
     const answers = getElement("#answers").children
     const questionText = getElement("#question-text")
@@ -19,6 +23,13 @@ const beginTrivia = (startBtn, questionNumber, progressLable) => {
     startBtn.disabled = true
     startBtn.classList.remove('hover:bg-[#ffd35e]')
     startBtn.classList.remove('hover:-translate-y-0.5')
+    const answerBtns = getElements(".answer-btn")
+    answerBtns.forEach(element => {
+        element.disabled = false
+        element.addEventListener("click", () => {
+          console.log(element.textContent);
+        })
+    });
 }
 
 
