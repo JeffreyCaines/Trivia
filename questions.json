@@ -40,7 +40,7 @@
     "correct": 2
   },
   {
-    "question":"Which is NOT a tpye of dragon grouping?",
+    "question":"Which is NOT a type of dragon grouping?",
     "answers": [
       "Prismatic", 
       "Chromatic", 
@@ -70,7 +70,7 @@
     "correct": 1
   },
   {
-    "question":"Which spell if famously known as the spell you do not want to cast indoors?",
+    "question":"Which spell is famously known as the spell you do not want to cast indoors?",
     "answers": [
       "Acid Splash", 
       "Ray of sickness", 
