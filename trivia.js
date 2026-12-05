@@ -1,77 +1,70 @@
 import { libLoadStatus } from "./lib_trivia.js";
-import data from '/questions.json' with {type: 'json'};
+import questions from './questions.json' with {type: 'json'}
+
 
 function getElement(selector) {
     return document.querySelector(selector);
 }
 
+
 function getElements(selector) {
     return document.querySelectorAll(selector);
 }
 
+
 const populateQuestion = (currentQuestion, progressLable, questionCounter, nextBtn) => {
-    console.log("Current Question: ");
-    console.log(currentQuestion);
-    
-    if (questionNumber + 1 === 10){
-        nextBtn.firstChild.textContent = "Check Results"
-    } else if (questionNumber + 1 === 11){
-        nextBtn.disabled = true
-        nextBtn.firstChild.textContent = `${correctGuesses} / 10`
-    }
+    const results = getElement("#results")
+    const resultsHeading = getElement("#results-heading")
+    const scoreRing = getElement("#score-ring")
     const answers = getElement("#answers").children
     const questionText = getElement("#question-text")
+
+    if (questionNumber + 1 === 10){
+        nextBtn.textContent = "View Result"
+    } else if (questionNumber + 1 === 11){
+        results.hidden = false;
+        resultsHeading.textContent = `${correctGuesses} / 10`
+        scoreRing.style.setProperty('--pct', correctGuesses / 10)
+        nextBtn.disabled = true
+        progressLable.textContent = `${questionNumber} / 10`
+        return
+    }
+
+    progressLable.textContent = `${questionNumber} / 10`
+    questionCounter.textContent = `Question ${questionNumber + 1} of 10`
+    questionNumber += 1
     questionText.textContent = currentQuestion.question
+    currentQuestionCorrectAnswer = currentQuestion.correct
+
     for (let j = 0; j < currentQuestion.answers.length; j++){
         answers[j].textContent = currentQuestion.answers[j]
         answers[j].value = j
     }
-    currentQuestionCorrectAnswer = currentQuestion.correct
-    progressLable.textContent = `${questionNumber + 1} / 10`
-    questionCounter.textContent = `Question ${questionNumber + 1} of 10`
-    updateAnswerListeners(questionNumber)
-
+    
+    enableAnswerListeners()
 }
 
-const updateAnswerListeners = () => {
-    console.log(`Question Number: ${questionNumber + 1}`);
-    console.log(`Correct answer: ${currentQuestionCorrectAnswer}`);
-    
-    
+
+const enableAnswerListeners = () => {
     const answerBtns = getElements(".answer-btn")
     answerBtns.forEach(element => {
         element.disabled = false;
-        element.addEventListener("click", () => {
-            if (element.value == currentQuestionCorrectAnswer){
-                element.classList.add('is-correct')
-                correctGuesses += 1
-            } else {
-                element.classList.add('is-wrong')
-            } 
-            answerBtns.forEach(element => {
-                element.disabled = true;
-            });
-        })
     });
 }
 
+
 const beginTrivia = (startBtn, progressLable, questionCounter, nextBtn) => {
+    questionNumber = 0
+    correctGuesses = 0
+    pool.sort(() => Math.random()-0.5);
     populateQuestion(pool[questionNumber], progressLable, questionCounter, nextBtn)
+    nextBtn.textContent = "Next Question"
     startBtn.disabled = true
     startBtn.classList.remove('hover:bg-[#ffd35e]')
     startBtn.classList.remove('hover:-translate-y-0.5')
     getElements(".answer-btn").forEach(element => {
         element.disabled = false
     });
-
-    // Prior approach
-    // const answerBtns = getElements(".answer-btn")
-    // answerBtns.forEach(element => {
-    //     element.disabled = false
-    //     element.addEventListener("click", () => {
-    //       console.log(element.textContent);
-    //     })
-    // });
 }
 
 
@@ -97,12 +90,11 @@ const loadQuestions = () =>{
     questions.forEach(element => {
         pool.push(element);
     });
-    pool.sort(() => Math.random()-0.5);
-    
+    pool.sort(() => Math.random()-0.5);    
 }
 
+
 document.addEventListener("DOMContentLoaded", () => {
-    // console.log(libLoadStatus());
     const startBtn = getElement("#start-btn")
     const nextBtn = getElement("#next-btn")
     const progressLable = getElement("#progress-label")
@@ -114,24 +106,44 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = getElement("#add-question-form")
     form.preventDefault = true;
     loadQuestions();
-            
-            beginTrivia(startBtn, progressLable, questionCounter, nextBtn)
-            nextBtn.disabled = false;
+
 
     startBtn.addEventListener("click", () => {
         beginTrivia(startBtn, progressLable, questionCounter, nextBtn)
         nextBtn.disabled = false;
     })
 
+
     nextBtn.addEventListener("click", () => {
         answerBtns.forEach(element => { element.classList.remove('is-correct', 'is-wrong') })
-        questionNumber = parseInt(getElement("#progress-label").textContent[0])
-        populateQuestion(pool[questionNumber - 1], progressLable, questionCounter, nextBtn)
+        populateQuestion(pool[questionNumber], progressLable, questionCounter, nextBtn)
     })
 
+
+    answerBtns.forEach(element => {
+        element.disabled = false;
+        element.addEventListener("click", () => {
+            if (element.value == currentQuestionCorrectAnswer){
+                element.classList.add('is-correct')
+                correctGuesses += 1
+            } else {
+                element.classList.add('is-wrong')
+            } 
+            answerBtns.forEach(element => {
+                element.disabled = true;
+            });
+        })
+    });
+
+
     playAgain.addEventListener("click", () =>{
-        progressLable.textContent = `0 / ${pool.length}`
+        const results = getElement("#results")
+        results.hidden = true;
+        progressLable.textContent = `0 / 10`
+        beginTrivia(startBtn, progressLable, questionCounter, nextBtn)
+        nextBtn.disabled = false;
     })
+
 
     saveQuestion.addEventListener("click", () => {
         const userSubmittedQuestion =   {
@@ -144,17 +156,14 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
             "correct": getElement('input[type="radio"]:checked').value
         }
-
         newQuestionSet.push(userSubmittedQuestion);
-        console.log(pool);
         localStorage.setItem("newQuestionSet", JSON.stringify(newQuestionSet));
-
     })
 });
+
 
 let questionNumber = 0
 let currentQuestionCorrectAnswer = 0
 let correctGuesses = 0;
 const newQuestionSet = [];
 let pool = [];
-const questions = data;
