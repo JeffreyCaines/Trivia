@@ -15,8 +15,31 @@ const populateQuestion = (currentQuestion, progressLable) => {
     console.log(currentQuestion);
     for (let j = 0; j < currentQuestion.answers.length; j++){
         answers[j].textContent = currentQuestion.answers[j]
+        answers[j].value = j
     }
-    progressLable.textContent = `${parseInt(questionNumber) + 1} / ${pool.length}`
+    progressLable.textContent = `${questionNumber + 1} / ${pool.length}`
+    updateAnswerListeners(questionNumber)
+}
+
+const checkGuess = (element, questionNumber) => {
+    if (element.value == pool[questionNumber].correct){
+        element.classList.add('is-correct')
+        correctGuesses += 1
+    } else {
+        element.classList.add('is-wrong')
+    } 
+}
+
+const updateAnswerListeners = () => {
+    console.log(`Question Number: ${questionNumber}`);
+    console.log(`Correct answer: ${pool[questionNumber].correct}`);
+    
+    
+    const answerBtns = getElements(".answer-btn")
+    answerBtns.forEach(element => {
+        // element.removeEventListener("click", checkGuess(element, questionNumber))
+        element.addEventListener("click", checkGuess(element, questionNumber))
+    });
 }
 
 const beginTrivia = (startBtn, progressLable) => {
@@ -24,13 +47,18 @@ const beginTrivia = (startBtn, progressLable) => {
     startBtn.disabled = true
     startBtn.classList.remove('hover:bg-[#ffd35e]')
     startBtn.classList.remove('hover:-translate-y-0.5')
-    const answerBtns = getElements(".answer-btn")
-    answerBtns.forEach(element => {
+    getElements(".answer-btn").forEach(element => {
         element.disabled = false
-        element.addEventListener("click", () => {
-          console.log(element.textContent);
-        })
     });
+
+    // Prior approach
+    // const answerBtns = getElements(".answer-btn")
+    // answerBtns.forEach(element => {
+    //     element.disabled = false
+    //     element.addEventListener("click", () => {
+    //       console.log(element.textContent);
+    //     })
+    // });
 }
 
 
@@ -72,18 +100,17 @@ document.addEventListener("DOMContentLoaded", () => {
     form.preventDefault = true;
     loadQuestions();
 
-            questionNumber = getElement("#progress-label").textContent[0]
             beginTrivia(startBtn, progressLable)
             nextBtn.disabled = false;
 
     startBtn.addEventListener("click", () => {
-        questionNumber = getElement("#progress-label").textContent[0]
         beginTrivia(startBtn, progressLable)
         nextBtn.disabled = false;
     })
 
     nextBtn.addEventListener("click", () => {
-        questionNumber = getElement("#progress-label").textContent[0]
+        answerBtns.forEach(element => { element.classList.remove('is-correct', 'is-wrong') })
+        questionNumber = parseInt(getElement("#progress-label").textContent[0])
         populateQuestion(pool[questionNumber], progressLable)
     })
 
@@ -111,6 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 let questionNumber = 0
+let correctGuesses = 0;
 const newQuestionSet = [];
 const pool = [];
 const questions = [
