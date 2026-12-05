@@ -46,8 +46,7 @@ const populateQuestion = (currentQuestion, progressLable, questionCounter, nextB
 
 
 const enableAnswerListeners = () => {
-    const answerBtns = getElements(".answer-btn")
-    answerBtns.forEach(element => {
+    getElements(".answer-btn").forEach(element => {
         element.disabled = false;
     });
 }
@@ -62,9 +61,6 @@ const beginTrivia = (startBtn, progressLable, questionCounter, nextBtn) => {
     startBtn.disabled = true
     startBtn.classList.remove('hover:bg-[#ffd35e]')
     startBtn.classList.remove('hover:-translate-y-0.5')
-    getElements(".answer-btn").forEach(element => {
-        element.disabled = false
-    });
 }
 
 
@@ -85,7 +81,7 @@ const loadQuestions = () =>{
         });
     }
     else { 
-        console.log("No new question")
+        console.log("No new question(s)")
     }
     questions.forEach(element => {
         pool.push(element);
@@ -121,7 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     answerBtns.forEach(element => {
-        element.disabled = false;
         element.addEventListener("click", () => {
             if (element.value == currentQuestionCorrectAnswer){
                 element.classList.add('is-correct')
