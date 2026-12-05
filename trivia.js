@@ -94,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextBtn = getElement("#next-btn")
     const progressLable = getElement("#progress-label")
     const answers = getElement("#answers")
+    const answerBtns = getElements(".answer-btn")
     const playAgain = getElement("#play-again-btn");
     const saveQuestion = getElement('button[type="submit"]');
     const form = getElement("#add-question-form")
