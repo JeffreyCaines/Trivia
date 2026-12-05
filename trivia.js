@@ -43,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const saveQuestion = getElement('button[type="submit"]');
     const form = getElement("#add-question-form")
     form.preventDefault = true;
+    console.log(form.preventDefault);
 
     startBtn.addEventListener("click", () => {
         const questionNumber = getElement("#progress-label").textContent[0]
@@ -70,7 +71,11 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
             "correct": getElement('input[type="radio"]:checked').value
         }
-        console.log(JSON.stringify(userSubmittedQuestion));
+
+        questions.push(userSubmittedQuestion);
+        console.log(questions);
+        localStorage.setItem("questions", JSON.stringify(userSubmittedQuestion));
+
     })
 });
 
