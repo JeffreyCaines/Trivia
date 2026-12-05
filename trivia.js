@@ -8,18 +8,19 @@ function getElements(selector) {
     return document.querySelectorAll(selector);
 }
 
-const populateQuestion = (currentQuestion, questionNumber, progressLable) => {
+const populateQuestion = (currentQuestion, progressLable) => {
     const answers = getElement("#answers").children
     const questionText = getElement("#question-text")
     questionText.textContent = currentQuestion.question
+    console.log(currentQuestion);
     for (let j = 0; j < currentQuestion.answers.length; j++){
         answers[j].textContent = currentQuestion.answers[j]
     }
-    progressLable.textContent = `${parseInt(questionNumber) + 1} / ${questions.length}`
+    progressLable.textContent = `${parseInt(questionNumber) + 1} / ${pool.length}`
 }
 
-const beginTrivia = (startBtn, questionNumber, progressLable) => {
-    populateQuestion(questions[questionNumber], questionNumber, progressLable)
+const beginTrivia = (startBtn, progressLable) => {
+    populateQuestion(pool[questionNumber], progressLable)
     startBtn.disabled = true
     startBtn.classList.remove('hover:bg-[#ffd35e]')
     startBtn.classList.remove('hover:-translate-y-0.5')
@@ -33,6 +34,32 @@ const beginTrivia = (startBtn, questionNumber, progressLable) => {
 }
 
 
+const loadQuestions = () =>{
+    const storedQuestions = localStorage.getItem("newQuestionSet");
+    if (storedQuestions){
+        const newStoredQuestions = JSON.parse(storedQuestions);
+        if (newStoredQuestions.constructor === Array){
+            newStoredQuestions.forEach(element => {
+            newQuestionSet.push(element);
+            });
+        }
+        else{
+            newQuestionSet.push(newStoredQuestions);
+        }
+        newQuestionSet.forEach(element => {
+            pool.push(element);
+        });
+    }
+    else { 
+        console.log("No new question")
+    }
+    questions.forEach(element => {
+        pool.push(element);
+    });
+    console.log("Pool:");
+    console.log(pool)
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     // console.log(libLoadStatus());
     const startBtn = getElement("#start-btn")
@@ -43,21 +70,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const saveQuestion = getElement('button[type="submit"]');
     const form = getElement("#add-question-form")
     form.preventDefault = true;
-    console.log(form.preventDefault);
+    loadQuestions();
+
+            questionNumber = getElement("#progress-label").textContent[0]
+            beginTrivia(startBtn, progressLable)
+            nextBtn.disabled = false;
 
     startBtn.addEventListener("click", () => {
-        const questionNumber = getElement("#progress-label").textContent[0]
-        beginTrivia(startBtn, questionNumber, progressLable)
+        questionNumber = getElement("#progress-label").textContent[0]
+        beginTrivia(startBtn, progressLable)
         nextBtn.disabled = false;
     })
 
     nextBtn.addEventListener("click", () => {
-        const questionNumber = getElement("#progress-label").textContent[0]
-        populateQuestion(questions[questionNumber], questionNumber, progressLable)
+        questionNumber = getElement("#progress-label").textContent[0]
+        populateQuestion(pool[questionNumber], progressLable)
     })
 
     playAgain.addEventListener("click", () =>{
-        progressLable.textContent = `0 / ${questions.length}`
+        progressLable.textContent = `0 / ${pool.length}`
     })
 
     saveQuestion.addEventListener("click", () => {
@@ -72,14 +103,16 @@ document.addEventListener("DOMContentLoaded", () => {
             "correct": getElement('input[type="radio"]:checked').value
         }
 
-        questions.push(userSubmittedQuestion);
-        console.log(questions);
-        localStorage.setItem("questions", JSON.stringify(userSubmittedQuestion));
+        newQuestionSet.push(userSubmittedQuestion);
+        console.log(pool);
+        localStorage.setItem("newQuestionSet", JSON.stringify(newQuestionSet));
 
     })
 });
 
-
+let questionNumber = 0
+const newQuestionSet = [];
+const pool = [];
 const questions = [
   {
     "question":"Sample Question?",
@@ -101,4 +134,5 @@ const questions = [
     ],
     "correct": 0
   }
-]
+];
+
