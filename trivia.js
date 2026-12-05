@@ -8,7 +8,7 @@ function getElements(selector) {
     return document.querySelectorAll(selector);
 }
 
-const populateQuestion = (currentQuestion, progressLable) => {
+const populateQuestion = (currentQuestion, progressLable, questionCounter) => {
     const answers = getElement("#answers").children
     const questionText = getElement("#question-text")
     questionText.textContent = currentQuestion.question
@@ -18,6 +18,7 @@ const populateQuestion = (currentQuestion, progressLable) => {
         answers[j].value = j
     }
     progressLable.textContent = `${questionNumber + 1} / ${pool.length}`
+    questionCounter.textContent = `Question ${questionNumber + 1} of ${pool.length}`
     updateAnswerListeners(questionNumber)
 }
 
@@ -42,8 +43,8 @@ const updateAnswerListeners = () => {
     });
 }
 
-const beginTrivia = (startBtn, progressLable) => {
-    populateQuestion(pool[questionNumber], progressLable)
+const beginTrivia = (startBtn, progressLable, questionCounter) => {
+    populateQuestion(pool[questionNumber], progressLable, questionCounter)
     startBtn.disabled = true
     startBtn.classList.remove('hover:bg-[#ffd35e]')
     startBtn.classList.remove('hover:-translate-y-0.5')
@@ -93,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const startBtn = getElement("#start-btn")
     const nextBtn = getElement("#next-btn")
     const progressLable = getElement("#progress-label")
+    const questionCounter = getElement("#question-counter")
     const answers = getElement("#answers")
     const answerBtns = getElements(".answer-btn")
     const playAgain = getElement("#play-again-btn");
@@ -101,11 +103,11 @@ document.addEventListener("DOMContentLoaded", () => {
     form.preventDefault = true;
     loadQuestions();
 
-            beginTrivia(startBtn, progressLable)
+            beginTrivia(startBtn, progressLable, questionCounter)
             nextBtn.disabled = false;
 
     startBtn.addEventListener("click", () => {
-        beginTrivia(startBtn, progressLable)
+        beginTrivia(startBtn, progressLable, questionCounter)
         nextBtn.disabled = false;
     })
 
