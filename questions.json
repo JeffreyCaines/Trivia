@@ -1,0 +1,162 @@
+[
+  {
+    "question":"What is the hit dice for a Wizard?",
+    "answers": [
+      "D4",
+      "D8",
+      "D12",
+      "D6"
+    ],
+    "correct": 3
+  },
+  {
+    "question":"Which is NOT the color of a dragon?",
+    "answers": [
+      "Red", 
+      "Black", 
+      "Green", 
+      "Brown"
+    ],
+    "correct": 3
+  },
+  {
+    "question":"How many eyes does a beholder have?",
+    "answers": [
+      "2", 
+      "11", 
+      "15", 
+      "8"
+    ],
+    "correct": 1
+  },
+  {
+    "question":"What is the correct creature type of a Displacer beast?",
+    "answers": [
+      "Fey", 
+      "Beast", 
+      "Monstrosity", 
+      "Fiend"
+    ],
+    "correct": 2
+  },
+  {
+    "question":"Which is NOT a tpye of dragon grouping?",
+    "answers": [
+      "Prismatic", 
+      "Chromatic", 
+      "Gem", 
+      "Metallic"
+    ],
+    "correct": 0
+  },
+  {
+    "question":"What is it called when rolling a 1 on a D20?",
+    "answers": [
+      "1", 
+      "Failure", 
+      "I'm in danger", 
+      "Natural 1"
+    ],
+    "correct": 3
+  },
+  {
+    "question":"What is it called when rolling a 20 on a D20?",
+    "answers": [
+      "20", 
+      "Natural 20", 
+      "Dirty 20", 
+      "Winning"
+    ],
+    "correct": 1
+  },
+  {
+    "question":"Which spell if famously known as the spell you do not want to cast indoors?",
+    "answers": [
+      "Acid Splash", 
+      "Ray of sickness", 
+      "Fire bolt", 
+      "Fireball"
+    ],
+    "correct": 3
+  },
+  {
+    "question":"What ability score is the main spell modifier for a Wizard ?",
+    "answers": [
+      "Intelligence", 
+      "Wisdom", 
+      "Spell mod", 
+      "Charisma"
+    ],
+    "correct": 0
+  },
+  {
+    "question":"What is the highest spell level?",
+    "answers": [
+      "10", 
+      "14", 
+      "8", 
+      "9"
+    ],
+    "correct": 3
+  },
+  {
+    "question":"Which is not an ability score?",
+    "answers": [
+      "Dexterity", 
+      "Cunning", 
+      "Charisma ", 
+      "Wisdom "
+    ],
+    "correct": 1
+  },
+    {
+    "question":"Where is the most common place for a party to meet in a campaign?",
+    "answers": [
+      "The road", 
+      " A tavern", 
+      "A market ", 
+      "A harbor "
+    ],
+    "correct": 1
+  },
+   {
+    "question":"How long is a short rest?",
+    "answers": [
+      "3 hours", 
+      " 2 hours", 
+      "1 hour", 
+      "4 hours"
+    ],
+    "correct": 2
+  },
+  {
+    "question":"How long is a long rest?",
+    "answers": [
+      "12 hours", 
+      " 8 hours", 
+      "10 hours", 
+      "14 hours"
+    ],
+    "correct": 1
+  },
+   {
+    "question":"Which is NOT an official currency?",
+    "answers": [
+      "Gold", 
+      "Silver", 
+      "Bronze", 
+      "Electrum"
+    ],
+    "correct": 2
+  },
+     {
+    "question":"how many attunement slots can a characters have?",
+    "answers": [
+      "1", 
+      "4", 
+      "2", 
+      "3"
+    ],
+    "correct": 3
+  }
+]
