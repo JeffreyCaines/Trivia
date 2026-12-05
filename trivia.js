@@ -10,8 +10,8 @@ function getElements(selector) {
 }
 
 const populateQuestion = (currentQuestion, progressLable, questionCounter, nextBtn) => {
-    console.log("Current Question: ");
-    console.log(currentQuestion);
+    // console.log("Current Question: ");
+    // console.log(currentQuestion);
     
     if (questionNumber + 1 === 10){
         nextBtn.firstChild.textContent = "Check Results"
@@ -34,8 +34,8 @@ const populateQuestion = (currentQuestion, progressLable, questionCounter, nextB
 }
 
 const updateAnswerListeners = () => {
-    console.log(`Question Number: ${questionNumber + 1}`);
-    console.log(`Correct answer: ${currentQuestionCorrectAnswer}`);
+    // console.log(`Question Number: ${questionNumber + 1}`);
+    // console.log(`Correct answer: ${currentQuestionCorrectAnswer}`);
     
     
     const answerBtns = getElements(".answer-btn")
@@ -63,15 +63,6 @@ const beginTrivia = (startBtn, progressLable, questionCounter, nextBtn) => {
     getElements(".answer-btn").forEach(element => {
         element.disabled = false
     });
-
-    // Prior approach
-    // const answerBtns = getElements(".answer-btn")
-    // answerBtns.forEach(element => {
-    //     element.disabled = false
-    //     element.addEventListener("click", () => {
-    //       console.log(element.textContent);
-    //     })
-    // });
 }
 
 
@@ -92,7 +83,7 @@ const loadQuestions = () =>{
         });
     }
     else { 
-        console.log("No new question")
+        // console.log("No new question")
     }
     questions.forEach(element => {
         pool.push(element);
@@ -112,7 +103,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const playAgain = getElement("#play-again-btn");
     const saveQuestion = getElement('button[type="submit"]');
     const form = getElement("#add-question-form")
-    form.preventDefault = true;
+    form.noValidate = true;
+
+    
     loadQuestions();
             
             beginTrivia(startBtn, progressLable, questionCounter, nextBtn)
@@ -126,29 +119,62 @@ document.addEventListener("DOMContentLoaded", () => {
     nextBtn.addEventListener("click", () => {
         answerBtns.forEach(element => { element.classList.remove('is-correct', 'is-wrong') })
         questionNumber = parseInt(getElement("#progress-label").textContent[0])
-        populateQuestion(pool[questionNumber - 1], progressLable, questionCounter, nextBtn)
+        populateQuestion(pool[questionNumber], progressLable, questionCounter, nextBtn)
     })
 
     playAgain.addEventListener("click", () =>{
         progressLable.textContent = `0 / ${pool.length}`
     })
 
-    saveQuestion.addEventListener("click", () => {
-        const userSubmittedQuestion =   {
-            "question": getElement("#q-text").value,
-            "answers": [
-                getElement("#q-a").value,
-                getElement("#q-b").value,
-                getElement("#q-c").value,
-                getElement("#q-d").value  
-            ],
-            "correct": getElement('input[type="radio"]:checked').value
+     for (let element of form.elements){
+        // console.log(element);
+        element.addEventListener("invalid", (evt) => {
+            const msg = element.validationMessage;
+            const span = element.nextElementSibling;  
+            if (span) span.textContent = msg;
+            
+        })
+    }
+    form.addEventListener("submit", (evt) => {   
+        // evt.preventDefault()   
+        const  qText = getElement("#q-text")
+        const  qA = getElement("#q-a")
+        const  qB = getElement("#q-b")
+        const  qC = getElement("#q-c")
+        const  qD = getElement("#q-d")
+        const  questionAnswer = getElement('input[type="radio"]:checked');
+        const formStatus = getElement("#form-status");
+
+        for (let element of form.elements){
+            const span = element.nextElementSibling
+            if (span)span.textContent = (!element.value ? "Field must not be empty" : "") 
         }
 
-        newQuestionSet.push(userSubmittedQuestion);
-        console.log(pool);
-        localStorage.setItem("newQuestionSet", JSON.stringify(newQuestionSet));
+        formStatus.textContent = (!questionAnswer ? "Field must not be empty" : "")
+        qText.setCustomValidity(qText.value === "" ? "Field must not be empty" : "")
+        qA.setCustomValidity(qA.value === "" ? "Field must not be empty" : "")
+        qB.setCustomValidity(qB.value === "" ? "Field must not be empty" : "")
+        qC.setCustomValidity(qC.value === "" ? "Field must not be empty" : "")
+        qD.setCustomValidity(qD.value === "" ? "Field must not be empty" : "")
 
+        if (!form.checkValidity()){
+            evt.preventDefault();
+        } else {
+            const userSubmittedQuestion = {
+            "question": qText.value.trim(),
+            "answers": [
+                qA.value.trim(),
+                qB.value.trim(),
+                qC.value.trim(),
+                qD.value.trim()  
+            ],
+            "correct": questionAnswer.value
+            }
+            newQuestionSet.push(userSubmittedQuestion);
+            // console.log(pool);
+            localStorage.setItem("newQuestionSet", JSON.stringify(newQuestionSet));
+       }
+        
     })
 });
 
