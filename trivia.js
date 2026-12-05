@@ -84,8 +84,8 @@ const loadQuestions = () =>{
     questions.forEach(element => {
         pool.push(element);
     });
-    console.log("Pool:");
-    console.log(pool)
+    pool = pool.sort(() => Math.random()-0.5);
+    
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
 let questionNumber = 0
 let correctGuesses = 0;
 const newQuestionSet = [];
-const pool = [];
+let pool = [];
 const questions = [
   {
     "question":"Sample Question?",
