@@ -219,22 +219,22 @@
                         <label for="q-text" class="block text-sm font-bold tracking-wide mb-2">Question text <span class="text-[#e0653e]">*</span></label>
                         <textarea id="q-text" name="question" rows="3" required minlength="10" maxlength="300"
                             placeholder="e.g. Lorem ipsum dolor sit amet, consectetur adipiscing elit?"
-                            class="form-input w-full rounded-xl px-4 py-3 text-base leading-relaxed"></textarea>
+                            class="form-input w-full rounded-xl px-4 py-3 text-base leading-relaxed"></textarea><span></span>
                     </div>
 
                     <div>
                         <span class="block text-sm font-bold tracking-wide mb-2">Possible answers <span class="text-[#e0653e]">*</span></span>
                         <div class="grid gap-3 sm:grid-cols-2">
-                            <input type="text" id="q-a" name="answer1" placeholder="Answer 1" required minlength="2" maxlength="120" class="form-input rounded-xl px-4 py-3 text-base">
-                            <input type="text" id="q-b" name="answer2" placeholder="Answer 2" required minlength="2" maxlength="120" class="form-input rounded-xl px-4 py-3 text-base">
-                            <input type="text" id="q-c" name="answer3" placeholder="Answer 3" required minlength="2" maxlength="120" class="form-input rounded-xl px-4 py-3 text-base">
-                            <input type="text" id="q-d" name="answer4" placeholder="Answer 4" required minlength="2" maxlength="120" class="form-input rounded-xl px-4 py-3 text-base">
+                            <input type="text" id="q-a" name="answer1" placeholder="Answer 1" required minlength="2" maxlength="120" class="form-input rounded-xl px-4 py-3 text-base"><span></span>
+                            <input type="text" id="q-b" name="answer2" placeholder="Answer 2" required minlength="2" maxlength="120" class="form-input rounded-xl px-4 py-3 text-base"><span></span>
+                            <input type="text" id="q-c" name="answer3" placeholder="Answer 3" required minlength="2" maxlength="120" class="form-input rounded-xl px-4 py-3 text-base"><span></span>
+                            <input type="text" id="q-d" name="answer4" placeholder="Answer 4" required minlength="2" maxlength="120" class="form-input rounded-xl px-4 py-3 text-base"><span></span>
                         </div>
                     </div>
 
-                    <fieldset>
+                    <fieldset >
                         <legend class="text-sm font-bold tracking-wide mb-2">Which answer is correct? <span class="text-[#e0653e]">*</span></legend>
-                        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Correct answer">
+                        <div id="question-answer" class="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Correct answer">
                             <label class="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-3 cursor-pointer hover:border-[#8fd6c2] transition-colors">
                                 <input type="radio" name="correct" value="1" required class="accent-[#f4b942]"> 1
                             </label>
